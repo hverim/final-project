@@ -1,0 +1,20 @@
+# 운영 프로파일. 모든 접속 정보와 비밀값은 배포 환경의 환경변수로 주입한다.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
+server:
+  # 리버스 프록시(TLS 종료) 뒤에서 X-Forwarded-* 헤더를 신뢰한다. 신뢰 프록시 범위는 배포 시 설정.
+  forward-headers-strategy: framework
+
+logging:
+  level:
+    root: INFO

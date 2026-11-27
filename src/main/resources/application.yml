@@ -1,0 +1,33 @@
+# 공통 설정. 비밀값은 절대 직접 쓰지 않고 ${ENV} 참조만 사용한다.
+spring:
+  application:
+    name: auth
+  profiles:
+    # 프로파일을 지정하지 않으면 local 로 기동한다. 운영은 SPRING_PROFILES_ACTIVE=prod 로 명시.
+    default: local
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      # 스키마는 Flyway 마이그레이션만으로 변경한다. JPA는 엔티티와 테이블이 일치하는지 검증만 한다.
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  data:
+    redis:
+      # 짧은 타임아웃으로 Redis 장애가 요청 스레드를 오래 붙잡지 않게 한다(장애 시 503 처리는 Phase 4).
+      timeout: 2s
+      connect-timeout: 1s
+
+server:
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never

@@ -1,0 +1,19 @@
+# 로컬 개발 프로파일. 프로젝트 루트의 .env 파일을 프로퍼티로 읽는다(없어도 기동은 시도).
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:mysql://localhost:${MYSQL_PORT:3307}/${MYSQL_DATABASE}
+    username: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+
+  data:
+    redis:
+      host: localhost
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD}
+
+logging:
+  level:
+    com.example.auth: DEBUG
